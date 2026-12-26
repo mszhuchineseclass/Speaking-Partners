@@ -1,0 +1,547 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
+<title>Speaking Partners Book 3 · L1–10</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&family=Noto+Sans+SC:wght@500;700&display=swap">
+<style>
+/* Layout: one shared card on a "table" between two partners; the reader's color frames the card and swaps every turn. */
+:root{
+  --bg:#f1f3f6; --table:#e3e7ee; --surface:#ffffff; --ink:#18212e; --muted:#5b6678; --line:#cdd4df;
+  --a:#0f7c7a; --a-soft:#d9f1ef; --b:#b83a72; --b-soft:#f8e0eb; --ok:#1f8a55; --ok-soft:#dcf2e4; --again:#b26a00; --again-soft:#fdeccd; --focus:#2b6cb0;
+  --turn:var(--a); --turn-soft:var(--a-soft);
+  --display:"Sora","Avenir Next",system-ui,sans-serif;
+  --body:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --han:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12161d; --table:#1a2029; --surface:#1f2631; --ink:#e8edf4; --muted:#9fabbd; --line:#334052;
+  --a:#4fc9c5; --a-soft:#163636; --b:#ef7fb0; --b-soft:#3d1c2b; --ok:#5fd394; --ok-soft:#173726; --again:#f0b24f; --again-soft:#3a2a10; --focus:#7cb9e8; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161d; --table:#1a2029; --surface:#1f2631; --ink:#e8edf4; --muted:#9fabbd; --line:#334052;
+  --a:#4fc9c5; --a-soft:#163636; --b:#ef7fb0; --b-soft:#3d1c2b; --ok:#5fd394; --ok-soft:#173726; --again:#f0b24f; --again-soft:#3a2a10; --focus:#7cb9e8; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--body)}
+.wrap{max-width:900px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:16px}
+h1,h2,p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.han{font-family:var(--han)}
+
+header{display:grid;gap:6px}
+h1{font:800 clamp(28px,5vw,44px)/1.1 var(--display);letter-spacing:-.02em;text-wrap:balance}
+.sub{color:var(--muted)}
+
+/* Partners */
+.partners{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pt{border:2px solid var(--line);border-radius:14px;background:var(--surface);padding:10px 12px;display:grid;gap:4px;transition:border-color .2s,background .2s}
+.pt label{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.pt input{border:0;border-bottom:2px solid var(--line);background:transparent;padding:2px 0;font-weight:700;font-size:18px;width:100%;min-width:0}
+.pt .score{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pt.on{border-color:var(--c);background:var(--cs)}
+.pt.on .role{color:var(--c)}
+.role{font-weight:800;font-size:14px}
+#ptA{--c:var(--a);--cs:var(--a-soft)} #ptB{--c:var(--b);--cs:var(--b-soft)}
+
+/* Controls */
+.controls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:15px}
+.controls select{border:2px solid var(--line);border-radius:10px;background:var(--surface);padding:5px 8px}
+.chipbtn{border:2px solid var(--line);border-radius:999px;background:var(--surface);padding:5px 12px;font-weight:700;font-size:14px}
+.chipbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.linkbtn{border:0;background:none;padding:4px 0;color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.linkbtn.armed{color:var(--again);font-weight:800}
+
+/* Table + card */
+.table{background:var(--table);border-radius:22px;padding:clamp(14px,3vw,26px);display:grid;gap:14px}
+.turn{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.turn .who{font:800 18px/1.2 var(--display);color:var(--turn)}
+.turn .count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.card{background:var(--surface);border:3px solid var(--turn);border-radius:18px;box-shadow:0 6px 0 var(--turn);padding:clamp(18px,4vw,34px) 18px;display:grid;gap:14px;justify-items:center;text-align:center;min-height:300px;align-content:center;transition:border-color .25s,box-shadow .25s}
+.num{font:700 14px/1 var(--body);color:var(--muted);letter-spacing:.08em}
+.zh{font:700 clamp(46px,11vw,92px)/1.15 var(--han);letter-spacing:.04em;overflow-wrap:anywhere}
+.zh.long{font-size:clamp(34px,7vw,62px)}
+.zh.longer{font-size:clamp(28px,5vw,46px);letter-spacing:.02em}
+.zh.longest{font-size:clamp(24px,3.8vw,34px);letter-spacing:0;line-height:1.45}
+.reveal{display:grid;gap:8px;justify-items:center;width:100%}
+.py{font:700 clamp(24px,5vw,34px)/1.25 var(--body);color:var(--turn)}
+.en{font:600 clamp(19px,3.6vw,24px)/1.35 var(--body);max-width:32ch}
+.slot{border:2px dashed var(--line);border-radius:12px;padding:8px 16px;color:var(--muted);font-size:15px;min-width:min(320px,100%)}
+.say{border:2px solid var(--turn);color:var(--turn);background:var(--surface);border-radius:999px;padding:4px 14px;font-weight:800;font-size:14px}
+.step{font-size:16px;color:var(--ink);background:var(--turn-soft);border-radius:12px;padding:10px 14px;text-align:center}
+.step b{color:var(--turn)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.big{border:2px solid var(--turn);background:var(--turn);color:#fff;border-radius:12px;padding:11px 20px;font-weight:800;font-size:17px;min-width:170px}
+.big.got{background:var(--ok);border-color:var(--ok)}
+.big.again{background:var(--surface);color:var(--again);border-color:var(--again)}
+.nav{display:flex;justify-content:space-between;gap:10px}
+.navbtn{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:6px 14px;font-weight:700;font-size:15px}
+
+/* Overview grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tile{border:2px solid var(--line);border-radius:10px;background:var(--surface);padding:6px 8px;text-align:left;display:grid;gap:2px}
+.tile .n{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tile .t{font:700 19px/1.3 var(--han);overflow-wrap:anywhere}
+.tile.got{border-color:var(--ok);background:var(--ok-soft)}
+.tile.again{border-color:var(--again);background:var(--again-soft)}
+.tile.cur{outline:3px solid var(--turn);outline-offset:1px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:2px solid}
+details{background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:10px 14px}
+summary{cursor:pointer;font-weight:800}
+details[open] summary{margin-bottom:10px}
+
+.done{background:var(--surface);border:3px solid var(--ink);border-radius:18px;padding:22px;display:grid;gap:10px;text-align:center;justify-items:center}
+.done h2{font:800 clamp(24px,4vw,32px)/1.2 var(--display)}
+.done .again-list{font:700 24px/1.6 var(--han)}
+.badge{display:grid;justify-items:center;gap:6px;padding:18px 26px;border:4px solid var(--ok);border-radius:22px;background:var(--ok-soft);transform:rotate(-2deg);margin:6px 0 12px}
+.badge .m{font:800 clamp(34px,7vw,52px)/1 var(--display);color:var(--ok);letter-spacing:-.01em}
+.badge .zh{font:700 clamp(30px,6vw,44px)/1.2 var(--han);color:var(--b)}
+.badge .star{font-size:28px;color:#f2b705;letter-spacing:.3em}
+.goal{font-weight:700;color:var(--again)}
+@media (prefers-reduced-motion:no-preference){.badge{animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}}
+@keyframes pop{from{transform:rotate(-2deg) scale(.3);opacity:0}to{transform:rotate(-2deg) scale(1);opacity:1}}
+
+@media (max-width:520px){
+  .partners{grid-template-columns:1fr 1fr;gap:8px}
+  .pt input{font-size:16px}
+  .big{min-width:0;flex:1 1 140px}
+  .card{min-height:260px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Start gate */
+.gate{background:var(--table);border-radius:22px;padding:clamp(18px,4vw,34px);display:grid;gap:14px;justify-items:center;text-align:center}
+.gate h2{font:800 clamp(22px,4vw,30px)/1.2 var(--display)}
+.gate .big:disabled{opacity:.45;cursor:not-allowed}
+.pt input.need{border-bottom-color:var(--again)}
+/* Sticker zones (wide screens) */
+.sz{position:fixed;top:0;bottom:0;width:calc((100vw - 900px)/2 - 12px);display:none;flex-direction:column;gap:8px;padding:18px 10px;pointer-events:none;z-index:1}
+#szA{left:0;--c:var(--a)} #szB{right:0;--c:var(--b)}
+.sz h3{margin:0;font:800 15px/1.25 var(--display);color:var(--c);text-align:center;overflow-wrap:anywhere}
+.sz .cnt{display:block;font:700 12px/1.3 var(--body);color:var(--muted)}
+.sz .area{position:relative;border:2px dashed var(--line);border-radius:14px;min-height:0}
+.sz .area.got{flex:1.7} .sz .area.prac{flex:1}
+.sz .lab{position:absolute;top:5px;left:8px;font-size:12px;font-weight:800;color:var(--muted)}
+.stk{position:absolute;width:clamp(64px,6vw,104px);height:auto;transform:translate(-50%,-50%) rotate(var(--r,0deg));filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
+.stk.landing,.shelf img.landing{visibility:hidden}
+/* Sticker shelf (narrow screens) */
+.shelf{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:4px}
+.shelf:empty{display:none}
+.shelf img{width:54px;height:54px;object-fit:contain}
+.shelf .sep{font-size:12px;font-weight:800;color:var(--muted);margin:0 4px 0 6px}
+@media (min-width:1180px){.sz{display:flex}.shelf{display:none!important}}
+.flystk{position:fixed;left:0;top:0;width:104px;height:104px;object-fit:contain;z-index:80;pointer-events:none}
+
+.badge.glow{box-shadow:0 0 0 10px rgba(242,183,5,.45);transition:box-shadow .3s}
+/* Team challenge */
+.chal{width:100%;max-width:640px;border-top:2px dashed var(--line);padding-top:16px;margin-top:4px;display:grid;gap:12px;justify-items:center}
+.chal h3{margin:0;font:800 clamp(20px,3.5vw,26px)/1.2 var(--display)}
+.chal-n{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.chal-ask{font-weight:800;color:var(--ink)}
+.chal-q{font:700 clamp(34px,7vw,56px)/1.2 var(--han)}
+.chal-q.en{font:700 clamp(22px,4vw,30px)/1.3 var(--body)}
+.chal-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.chal-opts button{border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 10px;font-weight:700;font-size:18px;min-height:56px}
+.chal-opts button.zh{font:700 24px/1.3 var(--han)}
+.chal-opts button.right{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.chal-opts button.wrong{border-color:#c62828;background:#fde4e4;color:#c62828}
+.chal-opts button:disabled{cursor:default}
+.chal-fb{font-weight:800}
+.fills{display:grid;gap:8px;width:100%;text-align:left}
+.fill{display:grid;grid-template-columns:26px 1fr;gap:2px 8px;align-items:baseline;
+  border:2px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--surface)}
+.fill.ok{border-color:var(--ok);background:var(--ok-soft)}
+.fill.bad{border-color:#c0392b;background:#fdecea}
+.fill .fn{font:800 13px var(--body);color:var(--muted)}
+.fill .fs{font:700 clamp(19px,3.2vw,26px)/1.7 var(--han)}
+.fill .fh{grid-column:2;font:600 12.5px var(--body);color:var(--muted)}
+.fill .gp{color:var(--ok);font-weight:800}
+.fill.bad .gp{color:#c0392b}
+.slot{min-width:52px;border:2px dashed var(--turn);border-radius:8px;background:var(--turn-soft);
+  font:inherit;padding:0 8px;margin:0 3px;cursor:pointer;color:var(--ink);vertical-align:baseline}
+.slot.has{border-style:solid;background:#fff}
+.slot.over{background:var(--turn);color:#fff}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%;
+  border:2px dashed var(--line);border-radius:14px;padding:10px;min-height:60px;background:var(--table)}
+.bank:empty::after{content:"All 10 placed — press Check";font:600 13px var(--body);color:var(--muted)}
+.word{font:800 clamp(20px,3.4vw,28px)/1 var(--han);padding:10px 16px;border-radius:12px;
+  border:2px solid var(--turn);background:var(--surface);color:var(--ink);cursor:grab;touch-action:none}
+.word.pick{background:var(--turn);color:#fff}
+.word.lifted{opacity:.35}
+.word.ghost{position:fixed;transform:translate(-50%,-50%);pointer-events:none;z-index:90;
+  box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.big.off{opacity:.45;cursor:not-allowed}.chal-fb.ok{color:var(--ok)}.chal-fb.bad{color:#c62828}
+@media (max-width:520px){.chal-opts{grid-template-columns:1fr}}
+.beasts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.beasts img{height:170px;width:auto;max-width:260px;object-fit:contain}
+/* Mythical-creature reward */
+.beast-pop{position:fixed;inset:0;z-index:95;background:rgba(15,20,30,.6);overflow:hidden}
+.beast-pop .bimg{position:absolute;bottom:2vh;width:min(48vw,720px);max-height:86vh;object-fit:contain;filter:drop-shadow(0 12px 24px rgba(0,0,0,.4))}
+.beast-pop .bl{left:1vw}.beast-pop .br{right:1vw}
+.beast-msg{position:absolute;top:5vh;left:50%;transform:translateX(-50%);background:var(--surface);color:var(--ink);border:3px solid var(--ink);border-radius:20px;padding:16px 24px;text-align:center;display:grid;gap:8px;justify-items:center;width:min(92vw,420px);z-index:2}
+.beast-msg h2{font:800 clamp(24px,4vw,34px)/1.2 var(--display)}
+@media (prefers-reduced-motion:no-preference){
+  .beast-pop .bl{animation:bl .9s cubic-bezier(.2,1.3,.4,1) both}.beast-pop .br{animation:br .9s .15s cubic-bezier(.2,1.3,.4,1) both}
+  .beast-msg{animation:pop .6s .4s cubic-bezier(.2,1.6,.4,1) both}}
+@keyframes bl{from{transform:translateX(-80%) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes br{from{transform:translateX(80%) rotate(12deg);opacity:0}to{transform:none;opacity:1}}
+.an{display:grid;gap:2px;border:2px dashed var(--ok);background:var(--ok-soft);border-radius:12px;padding:10px 12px;text-align:left}
+.an .lab{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ok)}
+.an .az{font-family:var(--han);font-weight:800;font-size:clamp(19px,3.4vw,26px)}
+.an .ap{font-weight:700;color:var(--muted)}
+.an .ae{color:var(--muted);font-size:15px}
+.lockset{font-weight:700}
+.lockset b{color:var(--a)}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Speaking Partners <span class="han">口语 第三册 L1–10</span></h1>
+    <p class="sub">Book 3, Lessons 1–10 · 46 questions to talk about · work in pairs</p>
+  </header>
+
+  <section class="partners" aria-label="Partners">
+    <div class="pt" id="ptA"><label for="nameA">Partner A</label><input id="nameA" type="text" autocomplete="off" placeholder="Name"><span class="role" id="roleA">Asker</span><span class="score" id="scoreA">0 asked + answered</span><div class="shelf" id="shA" aria-label="Partner A stickers"></div></div>
+    <div class="pt" id="ptB"><label for="nameB">Partner B</label><input id="nameB" type="text" autocomplete="off" placeholder="Name"><span class="role" id="roleB">Answerer</span><span class="score" id="scoreB">0 asked + answered</span><div class="shelf" id="shB" aria-label="Partner B stickers"></div></div>
+  </section>
+
+  <div class="controls">
+    <label>Questions <select id="setSel"><option value="all">All 46 questions</option><option value="g1">学校生活 Campus life</option><option value="g2">吃饭·餐馆 Food & restaurants</option><option value="g3">买东西·钱 Shopping & money</option><option value="g4">选课·专业 Courses & majors</option><option value="g5">性格·朋友 Personality & friends</option><option value="g6">电脑·网络 Computers & internet</option><option value="g7">打工·压力 Work & pressure</option><option value="g8">中国地理 Geography</option><option value="again">Practice again pile</option></select></label>
+    <button type="button" class="chipbtn" id="shuffleBtn" aria-pressed="false">Shuffle</button>
+    <button type="button" class="linkbtn" id="resetBtn">Start over</button><button type="button" class="chipbtn" id="copyLink" title="Copy a link that opens only this set">🔗 复制学生链接 Copy student link</button>
+  </div>
+
+  <section class="gate" id="gate" hidden aria-live="polite">
+    <h2>Type both partners’ names to start</h2>
+    <p id="gateMsg">Partner A and Partner B: write your names in the boxes above.</p>
+    <button type="button" class="big" id="startBtn" disabled>Start ▶</button>
+  </section>
+
+  <section class="table" id="table" aria-label="Shared card">
+    <div class="turn"><span class="who" id="who">A reads · B checks</span><span class="count" id="count">1 / 46</span></div>
+    <div class="card" id="card">
+      <span class="num" id="num">#1</span>
+      <span class="zh" id="zh" lang="zh">你喜欢什么样的房间？</span>
+      <div class="reveal">
+        <div class="slot" id="pySlot">Pinyin is hidden</div>
+        <div class="slot" id="enSlot">Meaning is hidden</div>
+        <div class="slot" id="anSlot">Model answer is hidden</div>
+      </div>
+    </div>
+    <p class="step" id="step"></p>
+    <div class="actions" id="actions"></div>
+    <div class="nav"><button type="button" class="navbtn" id="prevBtn">← Back</button><button type="button" class="navbtn" id="skipBtn">Skip →</button></div>
+  </section>
+
+  <section class="done" id="done" hidden aria-live="polite"></section>
+
+  <details id="overview">
+    <summary>See all 46 questions and jump to one</summary>
+    <div class="legend"><span><i style="border-color:var(--ok);background:var(--ok-soft)"></i>Got it</span><span><i style="border-color:var(--again);background:var(--again-soft)"></i>Practice again</span></div>
+    <div class="grid" id="grid" style="margin-top:10px"></div>
+  </details>
+</div>
+
+<aside class="sz" id="szA" aria-hidden="true"><h3 id="szAh"></h3><div class="area got" id="szAg"><span class="lab">✓ Got it</span></div><div class="area prac" id="szAp"><span class="lab">↻ Practice</span></div></aside>
+<aside class="sz" id="szB" aria-hidden="true"><h3 id="szBh"></h3><div class="area got" id="szBg"><span class="lab">✓ Got it</span></div><div class="area prac" id="szBp"><span class="lab">↻ Practice</span></div></aside>
+<script>
+/* [question, pinyin, English, model answer, answer pinyin, answer English] */
+var V=[["请你谈一谈上高中第一天在学校里都做了些什么。", "Qǐng nǐ tán yi tán shàng gāozhōng dì-yī tiān zài xuéxiào lǐ dōu zuò le xiē shénme.", "Talk about your first day of high school — what did you do?", "第一天我找教室、认识新同学，还跟老师自我介绍。", "Dì-yī tiān wǒ zhǎo jiàoshì, rènshi xīn tóngxué, hái gēn lǎoshī zìwǒ jièshào.", "I looked for classrooms, met new classmates and introduced myself to the teachers."], ["你觉得住在学校宿舍好，还是住在校外好？为什么？", "Nǐ juéde zhù zài xuéxiào sùshè hǎo, háishi zhù zài xiàowài hǎo? Wèishénme?", "Is it better to live in a dorm or off campus? Why?", "住宿舍比较方便，可是住校外比较自由。", "Zhù sùshè bǐjiào fāngbiàn, kěshì zhù xiàowài bǐjiào zìyóu.", "A dorm is more convenient, but off campus is freer."], ["你喜欢什么样的房间？", "Nǐ xǐhuan shénmeyàng de fángjiān?", "What kind of room do you like?", "我喜欢安静、光线好的房间。", "Wǒ xǐhuan ānjìng, guāngxiàn hǎo de fángjiān.", "A quiet room with good light."], ["你去过的中国餐馆儿，哪一家的菜最地道？", "Nǐ qù guo de Zhōngguó cānguǎnr, nǎ yì jiā de cài zuì dìdao?", "Of the Chinese restaurants you've been to, which has the most authentic food?", "旧金山中国城的一家小饭馆儿最地道。", "Jiùjīnshān Zhōngguóchéng de yì jiā xiǎo fànguǎnr zuì dìdao.", "A small place in San Francisco's Chinatown."], ["你会用筷子吗？如果你的朋友不会，你应该怎么教他用筷子呢？", "Nǐ huì yòng kuàizi ma? Rúguǒ nǐ de péngyou bú huì, nǐ yīnggāi zěnme jiāo tā?", "Can you use chopsticks? How would you teach a friend who can't?", "我会。我先让他拿好下面那根，再动上面那根。", "Wǒ huì. Wǒ xiān ràng tā ná hǎo xiàmiàn nà gēn, zài dòng shàngmiàn nà gēn.", "I'd have him hold the bottom one still and move only the top one."], ["你喜欢吃什么口味的菜？咸的？甜的？辣的？还是清淡的？", "Nǐ xǐhuan chī shénme kǒuwèi de cài? Xián de? Tián de? Là de? Háishi qīngdàn de?", "What flavours do you like — salty, sweet, spicy or light?", "我喜欢吃辣的，不喜欢太咸的。", "Wǒ xǐhuan chī là de, bù xǐhuan tài xián de.", "I like spicy food and don't like it too salty."], ["如果在中国饭馆儿点菜，你会点什么菜？", "Rúguǒ zài Zhōngguó fànguǎnr diǎn cài, nǐ huì diǎn shénme cài?", "If you ordered at a Chinese restaurant, what would you order?", "我会点一个糖醋鱼、一个青菜和一碗汤。", "Wǒ huì diǎn yí ge tángcùyú, yí ge qīngcài hé yì wǎn tāng.", "Sweet-and-sour fish, a green vegetable and a soup."], ["你一般多久买一次衣服？你买衣服的标准是什么？", "Nǐ yìbān duō jiǔ mǎi yí cì yīfu? Nǐ mǎi yīfu de biāozhǔn shì shénme?", "How often do you buy clothes? What are your standards?", "我两三个月买一次，我的标准是舒服、不太贵。", "Wǒ liǎng-sān ge yuè mǎi yí cì, wǒ de biāozhǔn shì shūfu, bú tài guì.", "Every two or three months; comfortable and not too expensive."], ["一般来说，买完东西的时候，你付现金还是用信用卡？", "Yìbān lái shuō, mǎi wán dōngxi de shíhou, nǐ fù xiànjīn háishi yòng xìnyòngkǎ?", "Do you usually pay cash or by credit card?", "我一般用信用卡，很少付现金。", "Wǒ yìbān yòng xìnyòngkǎ, hěn shǎo fù xiànjīn.", "Usually by card; I rarely pay cash."], ["你现在住的州买衣服需要付税吗？", "Nǐ xiànzài zhù de zhōu mǎi yīfu xūyào fù shuì ma?", "Does your state charge tax on clothes?", "加州买衣服需要付税。", "Jiāzhōu mǎi yīfu xūyào fù shuì.", "In California you do pay tax on clothes."], ["你跟你的朋友一起去买东西，他看到什么都想买，你怎么做能让他少买一些？", "Nǐ gēn nǐ de péngyou yìqǐ qù mǎi dōngxi, tā kàndào shénme dōu xiǎng mǎi, nǐ zěnme zuò néng ràng tā shǎo mǎi yìxiē?", "Your friend wants to buy everything — how do you get them to buy less?", "我会让他先写一张单子，只买单子上的东西。", "Wǒ huì ràng tā xiān xiě yì zhāng dānzi, zhǐ mǎi dānzi shang de dōngxi.", "I'd have him write a list and only buy what's on it."], ["请你说说你对名牌衣服的看法。你买衣服一定要买名牌的吗？为什么？", "Qǐng nǐ shuōshuo nǐ duì míngpái yīfu de kànfǎ. Nǐ mǎi yīfu yídìng yào mǎi míngpái de ma?", "What do you think of brand-name clothes? Must yours be brand names?", "我觉得名牌太贵了，舒服最重要，不一定要买名牌。", "Wǒ juéde míngpái tài guì le, shūfu zuì zhòngyào, bù yídìng yào mǎi míngpái.", "Brands are too expensive; comfort matters most."], ["你下个学期选了几门课？你最喜欢哪一门课？为什么？", "Nǐ xià ge xuéqī xuǎn le jǐ mén kè? Nǐ zuì xǐhuan nǎ yì mén kè? Wèishénme?", "How many courses did you pick for next term? Which is your favourite? Why?", "我选了六门课，我最喜欢中文课，因为很有意思。", "Wǒ xuǎn le liù mén kè, wǒ zuì xǐhuan Zhōngwénkè, yīnwèi hěn yǒu yìsi.", "Six. Chinese is my favourite because it's interesting."], ["哪门课最让你受不了？为什么？", "Nǎ mén kè zuì ràng nǐ shòubuliǎo? Wèishénme?", "Which course do you find unbearable? Why?", "数学课最让我受不了，因为功课太多了。", "Shùxuékè zuì ràng wǒ shòubuliǎo, yīnwèi gōngkè tài duō le.", "Maths — there's too much homework."], ["你下个学期打算学几个学分？什么时候可以毕业？", "Nǐ xià ge xuéqī dǎsuàn xué jǐ ge xuéfēn? Shénme shíhou kěyǐ bìyè?", "How many credits will you take next term? When can you graduate?", "我打算学三十个学分，明年六月可以毕业。", "Wǒ dǎsuàn xué sānshí ge xuéfēn, míngnián liùyuè kěyǐ bìyè.", "Thirty credits; I can graduate next June."], ["请谈谈你这个学期的学习。", "Qǐng tántan nǐ zhège xuéqī de xuéxí.", "Talk about your studies this term.", "这个学期我很忙，可是成绩还不错。", "Zhège xuéqī wǒ hěn máng, kěshì chéngjì hái búcuò.", "Busy term, but my grades are decent."], ["请谈谈你找谁讨论选专业的事儿。为什么？", "Qǐng tántan nǐ zhǎo shéi tǎolùn xuǎn zhuānyè de shìr. Wèishénme?", "Who do you talk to about choosing a major? Why?", "我找爸爸妈妈和老师讨论，因为他们有经验。", "Wǒ zhǎo bàba māma hé lǎoshī tǎolùn, yīnwèi tāmen yǒu jīngyàn.", "My parents and teachers — they have experience."], ["请谈谈你想学的专业以及毕业以后的打算。", "Qǐng tántan nǐ xiǎng xué de zhuānyè yǐjí bìyè yǐhòu de dǎsuàn.", "Talk about the major you want and your plans after graduating.", "我想学电脑，毕业以后想在科技公司工作。", "Wǒ xiǎng xué diànnǎo, bìyè yǐhòu xiǎng zài kējì gōngsī gōngzuò.", "Computer science, then work at a tech company."], ["什么事儿会让你着急？什么事儿会让你生气？", "Shénme shìr huì ràng nǐ zháojí? Shénme shìr huì ràng nǐ shēngqì?", "What makes you anxious? What makes you angry?", "考试以前我会着急，朋友不守信用会让我生气。", "Kǎoshì yǐqián wǒ huì zháojí, péngyou bù shǒu xìnyòng huì ràng wǒ shēngqì.", "Exams make me anxious; friends breaking promises makes me angry."], ["你对什么有兴趣？你的性格内向还是开朗？", "Nǐ duì shénme yǒu xìngqù? Nǐ de xìnggé nèixiàng háishi kāilǎng?", "What are you interested in? Are you introverted or outgoing?", "我对音乐有兴趣，我的性格比较开朗。", "Wǒ duì yīnyuè yǒu xìngqù, wǒ de xìnggé bǐjiào kāilǎng.", "Music; I'm fairly outgoing."], ["你家里谁常常忘这忘那，丢三落四？", "Nǐ jiā lǐ shéi chángcháng wàng zhè wàng nà, diū sān là sì?", "Who in your family is always forgetting things?", "我弟弟常常丢三落四，钥匙老是找不到。", "Wǒ dìdi chángcháng diū sān là sì, yàoshi lǎoshi zhǎo bu dào.", "My younger brother — he can never find his keys."], ["请谈一谈自己的兴趣和爱好。", "Qǐng tán yi tán zìjǐ de xìngqù hé àihào.", "Talk about your interests and hobbies.", "我的爱好是打篮球和听音乐。", "Wǒ de àihào shì dǎ lánqiú hé tīng yīnyuè.", "Basketball and listening to music."], ["请谈一谈你交朋友的标准。", "Qǐng tán yi tán nǐ jiāo péngyou de biāozhǔn.", "What are your standards for making friends?", "我交朋友的标准是诚实、对人好。", "Wǒ jiāo péngyou de biāozhǔn shì chéngshí, duì rén hǎo.", "Honest and kind to people."], ["你的电脑从早到晚都开着吗？为什么？", "Nǐ de diànnǎo cóng zǎo dào wǎn dōu kāi zhe ma? Wèishénme?", "Is your computer on from morning to night? Why?", "开着，因为我常常要查资料、写功课。", "Kāi zhe, yīnwèi wǒ chángcháng yào chá zīliào, xiě gōngkè.", "Yes — I'm always looking things up and doing homework."], ["你每天上网上多长时间？你上网做些什么？", "Nǐ měitiān shàngwǎng shàng duō cháng shíjiān? Nǐ shàngwǎng zuò xiē shénme?", "How long are you online each day? What do you do?", "我每天上网两三个小时，看视频、跟朋友聊天。", "Wǒ měitiān shàngwǎng liǎng-sān ge xiǎoshí, kàn shìpín, gēn péngyou liáotiān.", "Two or three hours — videos and chatting with friends."], ["你的生活离得开离不开电脑？", "Nǐ de shēnghuó lí de kāi lí bu kāi diànnǎo?", "Could your life do without a computer?", "我离不开电脑，功课都在电脑上。", "Wǒ lí bu kāi diànnǎo, gōngkè dōu zài diànnǎo shang.", "I can't do without it — all my work is on it."], ["要是你的朋友玩儿电脑玩儿上瘾了，你会跟他／她说什么？", "Yàoshi nǐ de péngyou wánr diànnǎo wánr shàngyǐn le, nǐ huì gēn tā shuō shénme?", "If a friend got addicted to the computer, what would you say?", "我会说：我们出去运动吧，对身体好。", "Wǒ huì shuō: wǒmen chūqu yùndòng ba, duì shēntǐ hǎo.", "I'd say: let's go out and exercise, it's good for you."], ["请谈谈电脑或者网络给你的生活带来了什么好处。", "Qǐng tántan diànnǎo huòzhě wǎngluò gěi nǐ de shēnghuó dàilái le shénme hǎochù.", "What good has the computer or internet brought to your life?", "网络让我学习更方便，也能跟远方的朋友联系。", "Wǎngluò ràng wǒ xuéxí gèng fāngbiàn, yě néng gēn yuǎnfāng de péngyou liánxì.", "It makes studying easier and keeps me in touch with faraway friends."], ["请谈谈电脑或者网络给你的生活带来了什么坏处。", "Qǐng tántan diànnǎo huòzhě wǎngluò gěi nǐ de shēnghuó dàilái le shénme huàichu.", "What harm has the computer or internet brought?", "坏处是花太多时间，眼睛也很累。", "Huàichu shì huā tài duō shíjiān, yǎnjing yě hěn lèi.", "It eats time and tires my eyes."], ["你一边上学一边打工吗？为什么？", "Nǐ yìbiān shàngxué yìbiān dǎgōng ma? Wèishénme?", "Do you work while studying? Why?", "我周末打工，因为想自己挣零用钱。", "Wǒ zhōumò dǎgōng, yīnwèi xiǎng zìjǐ zhèng língyòngqián.", "I work weekends to earn my own pocket money."], ["你觉得自己的经济压力大不大？", "Nǐ juéde zìjǐ de jīngjì yālì dà bu dà?", "Is your financial pressure heavy?", "我的经济压力不太大，因为住在家里。", "Wǒ de jīngjì yālì bú tài dà, yīnwèi zhù zài jiā lǐ.", "Not too heavy — I live at home."], ["你觉得爸爸妈妈的经济负担重不重？", "Nǐ juéde bàba māma de jīngjì fùdān zhòng bu zhòng?", "Is your parents' financial burden heavy?", "我觉得挺重的，所以我想少花一点儿钱。", "Wǒ juéde tǐng zhòng de, suǒyǐ wǒ xiǎng shǎo huā yìdiǎnr qián.", "Quite heavy, so I try to spend less."], ["上大学你怎么付学费？父母帮助，自己挣钱，申请奖学金，还是政府贷款？", "Shàng dàxué nǐ zěnme fù xuéfèi? Fùmǔ bāngzhù, zìjǐ zhèng qián, shēnqǐng jiǎngxuéjīn, háishi zhèngfǔ dàikuǎn?", "How will you pay tuition — parents, your own money, a scholarship or a loan?", "我打算申请奖学金，爸爸妈妈也会帮助我。", "Wǒ dǎsuàn shēnqǐng jiǎngxuéjīn, bàba māma yě huì bāngzhù wǒ.", "I'll apply for a scholarship, and my parents will help."], ["你一般怎么吃饭？自己做，叫外卖，还是在学生餐厅吃？", "Nǐ yìbān zěnme chīfàn? Zìjǐ zuò, jiào wàimài, háishi zài xuésheng cāntīng chī?", "How do you usually eat — cook, order in, or the cafeteria?", "我一般自己做，因为比较便宜也比较健康。", "Wǒ yìbān zìjǐ zuò, yīnwèi bǐjiào piányi yě bǐjiào jiànkāng.", "I cook — cheaper and healthier."], ["你小时候学过钢琴、画画儿、游泳吗？", "Nǐ xiǎo shíhou xué guo gāngqín, huàhuàr, yóuyǒng ma?", "As a child did you learn piano, painting or swimming?", "我小时候学过钢琴和游泳。", "Wǒ xiǎo shíhou xué guo gāngqín hé yóuyǒng.", "I learned piano and swimming."], ["如果学过，学了多长时间？是你自己想学的，还是父母要你学的？", "Rúguǒ xué guo, xué le duō cháng shíjiān? Shì nǐ zìjǐ xiǎng xué de, háishi fùmǔ yào nǐ xué de?", "If so, for how long? Your idea or your parents'?", "学了三年，是父母要我学的，后来我也喜欢了。", "Xué le sān nián, shì fùmǔ yào wǒ xué de, hòulái wǒ yě xǐhuan le.", "Three years — my parents' idea, but I came to like it."], ["你童年的时候学习压力大不大？有没有时间玩儿？", "Nǐ tóngnián de shíhou xuéxí yālì dà bu dà? Yǒu méiyǒu shíjiān wánr?", "Was there study pressure in your childhood? Any time to play?", "小时候压力不大，每天都有时间玩儿。", "Xiǎo shíhou yālì bú dà, měitiān dōu yǒu shíjiān wánr.", "Not much pressure; I had time to play every day."], ["请你谈谈如果学习压力很大，你怎么让自己轻松一些。", "Qǐng nǐ tántan rúguǒ xuéxí yālì hěn dà, nǐ zěnme ràng zìjǐ qīngsōng yìxiē.", "If study pressure is heavy, how do you relax?", "压力大的时候我去跑步、听音乐，就轻松多了。", "Yālì dà de shíhou wǒ qù pǎobù, tīng yīnyuè, jiù qīngsōng duō le.", "I run and listen to music, and feel much lighter."], ["请谈谈你理解不理解父母下课以后或周末送孩子学这学那的做法。", "Qǐng tántan nǐ lǐjiě bù lǐjiě fùmǔ xiàkè yǐhòu huò zhōumò sòng háizi xué zhè xué nà de zuòfǎ.", "Do you understand parents sending kids to classes after school and at weekends?", "我能理解，可是我觉得孩子也需要休息的时间。", "Wǒ néng lǐjiě, kěshì wǒ juéde háizi yě xūyào xiūxi de shíjiān.", "I understand it, but children need rest too."], ["你的家乡在你们国家的东部、西部、南部，还是北部？", "Nǐ de jiāxiāng zài nǐmen guójiā de dōngbù, xībù, nánbù, háishi běibù?", "Is your hometown in the east, west, south or north of your country?", "我的家乡在美国的西部。", "Wǒ de jiāxiāng zài Měiguó de xībù.", "My hometown is in the west of the US."], ["北京是中国的首都和文化中心，上海是中国的经济中心。你们国家的首都、文化中心、经济中心是哪些城市？", "Běijīng shì Zhōngguó de shǒudū hé wénhuà zhōngxīn, Shànghǎi shì jīngjì zhōngxīn. Nǐmen guójiā de ne?", "Beijing is China's capital and cultural centre, Shanghai its economic centre. What about your country?", "美国的首都是华盛顿，文化中心是纽约，经济中心也是纽约。", "Měiguó de shǒudū shì Huáshèngdùn, wénhuà zhōngxīn shì Niǔyuē, jīngjì zhōngxīn yě shì Niǔyuē.", "Washington is the capital; New York is both the cultural and economic centre."], ["你们国家有高山吗？如果有，在哪里？", "Nǐmen guójiā yǒu gāoshān ma? Rúguǒ yǒu, zài nǎlǐ?", "Does your country have high mountains? Where?", "有，落基山在美国的西部。", "Yǒu, Luòjīshān zài Měiguó de xībù.", "Yes — the Rockies, in the west."], ["你们国家最长的河流是哪条河？它是从哪边往哪边流？", "Nǐmen guójiā zuì cháng de héliú shì nǎ tiáo hé? Tā shì cóng nǎbiān wǎng nǎbiān liú?", "What's your country's longest river? Which way does it flow?", "最长的是密西西比河，从北往南流。", "Zuì cháng de shì Mìxīxībǐ Hé, cóng běi wǎng nán liú.", "The Mississippi — it flows from north to south."], ["你们国家有沙漠吗？如果有，在哪里？", "Nǐmen guójiā yǒu shāmò ma? Rúguǒ yǒu, zài nǎlǐ?", "Does your country have deserts? Where?", "有，在西南部，比如内华达州和亚利桑那州。", "Yǒu, zài xīnánbù, bǐrú Nèihuádá Zhōu hé Yàlìsāngnà Zhōu.", "Yes, in the southwest — Nevada and Arizona."], ["请简单介绍一下中国地理。", "Qǐng jiǎndān jièshào yíxià Zhōngguó dìlǐ.", "Give a short introduction to China's geography.", "中国东部是平原，西部有高山和沙漠，长江和黄河都从西往东流。", "Zhōngguó dōngbù shì píngyuán, xībù yǒu gāoshān hé shāmò, Chángjiāng hé Huánghé dōu cóng xī wǎng dōng liú.", "Plains in the east, mountains and deserts in the west; the Yangtze and Yellow River flow west to east."], ["请比较一下你们国家和中国的地形、面积、人口。", "Qǐng bǐjiào yíxià nǐmen guójiā hé Zhōngguó de dìxíng, miànjī, rénkǒu.", "Compare your country and China: terrain, area, population.", "两国的面积差不多，可是中国的人口比美国多得多。", "Liǎng guó de miànjī chàbuduō, kěshì Zhōngguó de rénkǒu bǐ Měiguó duō de duō.", "Similar in area, but China's population is far larger."]];
+
+var G=[["g1", "学校生活 Campus life", [0, 1, 2, 33]], ["g2", "吃饭·餐馆 Food & restaurants", [3, 4, 5, 6]], ["g3", "买东西·钱 Shopping & money", [7, 8, 9, 10, 11]], ["g4", "选课·专业 Courses & majors", [12, 13, 14, 15, 16, 17]], ["g5", "性格·朋友 Personality & friends", [18, 19, 20, 21, 22]], ["g6", "电脑·网络 Computers & internet", [23, 24, 25, 26, 27, 28]], ["g7", "打工·压力 Work & pressure", [29, 30, 31, 32, 34, 35, 36, 37, 38]], ["g8", "中国地理 Geography", [39, 40, 41, 42, 43, 44, 45]]];
+var $=function(id){return document.getElementById(id);};
+var KEY="zhu-speaking-partners-b3-l1-10-v1";
+var S={names:["",""],set:"all",shuffle:false,order:null,pos:0,turn:0,stage:0,marks:{},scores:[0,0],again:[]};
+try{ var s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&&s.marks) S=Object.assign(S,s); }catch(e){}
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+
+/* ---------- teacher link: #all or #g3 locks the page to that set ---------- */
+var LOCK=(function(){ var h=(location.hash||"").replace(/^#/,"");
+  if(!/^[A-Za-z0-9]+$/.test(h)) return null;
+  if(h==="all") return "all";
+  for(var i=0;i<G.length;i++) if(G[i][0]===h) return h;
+  return null; })();
+function setName(v){ if(v==="all") return "All "+V.length+" questions";
+  for(var i=0;i<G.length;i++) if(G[i][0]===v) return G[i][1]; return v; }
+if(LOCK){ S.set=LOCK; S.order=null; }
+function copyStudentLink(){
+  var url=location.origin+location.pathname+"#"+S.set, btn=$("copyLink");
+  var done=function(){ var t=btn.textContent; btn.textContent="✓ 链接已复制 Copied — "+setName(S.set);
+    setTimeout(function(){ btn.textContent=t; },2200); };
+  if(navigator.clipboard && location.protocol!=="file:") navigator.clipboard.writeText(url).then(done,function(){ fb(url,done); });
+  else fb(url,done);
+}
+function fb(url,done){ var ta=document.createElement("textarea"); ta.value=url;
+  ta.style.cssText="position:fixed;opacity:0"; document.body.appendChild(ta); ta.select();
+  var ok=false; try{ ok=document.execCommand("copy"); }catch(e){} ta.remove();
+  if(ok) done(); else window.prompt("复制这个链接 Copy this link:",url); }
+
+function baseList(){ var a=[],i;
+  if(S.set==="again") a=S.again.slice().sort(function(x,y){return x-y;});
+  else { var g=null; for(i=0;i<G.length;i++) if(G[i][0]===S.set) g=G[i];
+    if(g) a=g[2].slice(); else for(i=0;i<V.length;i++) a.push(i); }
+  return a; }
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function buildOrder(){ var b=baseList(); S.order=S.shuffle?shuffle(b):b; S.pos=0; S.stage=0; }
+if(!S.order||!S.order.length) buildOrder();
+
+var hasVoice="speechSynthesis" in window;
+function speak(t){ try{ var u=new SpeechSynthesisUtterance(t.replace(/…/g,"，")); u.lang="zh-CN"; u.rate=.8; speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){} }
+function name(i){ return (S.names[i]||"").trim()||(i?"B":"A"); }
+
+function render(){
+  var A=S.turn, reader=name(A), checker=name(1-A);
+  document.documentElement.style.setProperty("--turn",A?"var(--b)":"var(--a)");
+  document.documentElement.style.setProperty("--turn-soft",A?"var(--b-soft)":"var(--a-soft)");
+  $("ptA").classList.toggle("on",A===0); $("ptB").classList.toggle("on",A===1);
+  $("roleA").textContent=A===0?"Asks this turn":"Answers this turn"; $("roleB").textContent=A===1?"Asks this turn":"Answers this turn";
+  $("scoreA").textContent=S.scores[0]+" asked + answered"; $("scoreB").textContent=S.scores[1]+" asked + answered";
+  if($("setSel")) $("setSel").value=S.set;
+  if($("shuffleBtn")) $("shuffleBtn").setAttribute("aria-pressed",S.shuffle);
+  renderStk();
+  var ready=namesReady(); $("startBtn").disabled=!ready;
+  $("nameA").classList.toggle("need",!(S.names[0]||"").trim()); $("nameB").classList.toggle("need",!(S.names[1]||"").trim());
+  if(!S.started){ $("gate").hidden=false; $("table").hidden=true; $("done").hidden=true;
+    $("gateMsg").textContent = ready ? "Ready, "+name(0)+" and "+name(1)+"! Tap Start." : "Partner A and Partner B: write your names in the boxes above."; renderGrid(); return; }
+  $("gate").hidden=true;
+  var n=S.order.length;
+  if(!n){ $("table").hidden=true; $("done").hidden=false; $("done").innerHTML='<h2>The practice-again pile is empty</h2><p>Choose another topic above.</p>'; renderGrid(); return; }
+  if(S.pos>=n){ finish(); renderGrid(); return; }
+  $("table").hidden=false; $("done").hidden=true;
+  var i=S.order[S.pos], w=V[i];
+  $("who").textContent=reader+" asks · "+checker+" answers";
+  $("count").textContent=(S.pos+1)+" / "+n;
+  $("num").textContent="#"+(i+1);
+  var zh=$("zh"); zh.textContent=w[0]; var L=w[0].length;
+  zh.classList.toggle("long",L>5&&L<=14); zh.classList.toggle("longer",L>14&&L<=24); zh.classList.toggle("longest",L>24);
+  var py=$("pySlot"), en=$("enSlot");
+  if(S.stage>=1){ py.className="py"; py.innerHTML=esc(w[1])+(hasVoice?' <button type="button" class="say" id="sayBtn" aria-label="Hear it">▶ Hear it</button>':""); }
+  else { py.className="slot"; py.textContent="Pinyin is hidden"; }
+  if(S.stage>=2){ en.className="en"; en.textContent=w[2]; } else { en.className="slot"; en.textContent="Meaning is hidden"; }
+  var an=$("anSlot");
+  if(S.stage>=2){ an.className="an"; an.innerHTML='<span class="lab">这样回答 You can answer</span><span class="az" lang="zh">'+esc(w[3])+'</span><span class="ap">'+esc(w[4])+'</span><span class="ae">'+esc(w[5])+'</span>'; }
+  else { an.className="slot"; an.textContent="Model answer is hidden"; }
+  var step=$("step"), act=$("actions");
+  if(S.stage===0){ step.innerHTML='<b>'+esc(reader)+'</b>: ask the question out loud in Chinese. <b>'+esc(checker)+'</b>: answer it in a full sentence. Then tap to check the pinyin.';
+    act.innerHTML='<button type="button" class="big" id="go1">Show pinyin</button>'; }
+  else if(S.stage===1){ step.innerHTML='<b>'+esc(reader)+'</b>: did the question sound right? <b>'+esc(checker)+'</b>: say your answer once more, then check it.';
+    act.innerHTML='<button type="button" class="big" id="go2">Show meaning &amp; answer</button>'; }
+  else { step.innerHTML='<b>'+esc(reader)+'</b>: did '+esc(checker)+' answer in a full Chinese sentence?';
+    act.innerHTML='<button type="button" class="big got" id="gotBtn">✓ Got it</button><button type="button" class="big again" id="againBtn">↻ Practice again</button>'; }
+  if($("go1")) $("go1").onclick=function(){ S.stage=1; save(); render(); };
+  if($("go2")) $("go2").onclick=function(){ S.stage=2; save(); render(); };
+  if($("gotBtn")) $("gotBtn").onclick=function(){ rate(true); };
+  if($("againBtn")) $("againBtn").onclick=function(){ rate(false); };
+  if($("sayBtn")) $("sayBtn").onclick=function(){ speak(w[0]); };
+  $("prevBtn").disabled=S.pos===0;
+  renderGrid();
+}
+function rate(ok){
+  var i=S.order[S.pos], prev=S.marks[i];
+  if(ok){ if(prev!=="got") S.scores[S.turn]++; S.marks[i]="got"; S.again=S.again.filter(function(x){return x!==i;}); }
+  else { S.marks[i]="again"; if(S.again.indexOf(i)<0) S.again.push(i); }
+  stickerFor(i, ok);
+  next(true); flyLast();
+}
+function next(switchTurn){ S.pos++; S.stage=0; if(switchTurn) S.turn=1-S.turn; save(); render(); if(S.pos<S.order.length) $("card").scrollIntoView({behavior:"smooth",block:"nearest"}); }
+$("skipBtn").onclick=function(){ next(true); };
+$("prevBtn").onclick=function(){ if(S.pos>0){ S.pos--; S.stage=0; S.turn=1-S.turn; save(); render(); } };
+
+function finish(){
+  $("table").hidden=true; var d=$("done"); d.hidden=false;
+  var ag=S.again.slice().sort(function(a,b){return a-b;});
+  d.innerHTML=(ag.length?'<h2>You went through every question!</h2>':'<div class="badge" role="img" aria-label="Mastered! 你们很棒！"><span class="star" aria-hidden="true">★★★</span><span class="m">Mastered!</span><span class="zh" lang="zh">你们很棒！</span></div>')+
+    '<p>'+esc(name(0))+' · '+S.scores[0]+' questions &nbsp;|&nbsp; '+esc(name(1))+' · '+S.scores[1]+' questions</p>'+
+    (ag.length?'<p>Practice again ('+ag.length+'):</p><p class="again-list">'+ag.map(function(i){return V[i][0];}).join("　")+'</p><p class="goal">Practice these until every question is “Got it” to earn your Mastered! badge.</p>':'<p>Every question is “Got it.” Great teamwork!</p><div class="chal" id="chal"></div>')+
+    '<div class="actions">'+(ag.length?'<button type="button" class="big" id="doAgain">Practice these '+ag.length+'</button>':'')+'<button type="button" class="big again" id="restartSet">Go through this set again</button></div>';
+  if($("doAgain")) $("doAgain").onclick=function(){ S.set="again"; buildOrder(); save(); render(); };
+  $("restartSet").onclick=function(){ CH=null; buildOrder(); save(); render(); };
+  if(!ag.length){ renderChal(); var L=S.stk||[[],[]];
+    if((L[0]||[]).length||(L[1]||[]).length){ d.scrollIntoView({block:"center"}); setTimeout(function(){ var b=d.querySelector(".badge"); if(b) flyAway(b); },450); } }
+}
+function renderGrid(){
+  var cur=S.order[S.pos];
+  $("grid").innerHTML=V.map(function(w,i){ var m=S.marks[i];
+    return '<button type="button" class="tile'+(m?" "+m:"")+(i===cur?" cur":"")+'" data-i="'+i+'"><span class="n">#'+(i+1)+'</span><span class="t">'+w[0]+'</span></button>'; }).join("");
+}
+$("grid").addEventListener("click",function(e){ var t=e.target.closest(".tile"); if(!t) return; var i=+t.dataset.i;
+  var p=S.order.indexOf(i); if(p<0){ S.set="all"; S.shuffle=false; buildOrder(); p=i; }
+  S.pos=p; S.stage=0; save(); render(); $("table").scrollIntoView({behavior:"smooth",block:"start"}); });
+
+$("setSel").onchange=function(){ S.set=this.value; buildOrder(); save(); render(); };
+$("shuffleBtn").onclick=function(){ S.shuffle=!S.shuffle; buildOrder(); save(); render(); };
+$("nameA").value=S.names[0]; $("nameB").value=S.names[1];
+$("nameA").oninput=function(){ S.names[0]=this.value; save(); render(); };
+$("nameB").oninput=function(){ S.names[1]=this.value; save(); render(); };
+(function(){ var b=$("resetBtn"), t=null, l=b.textContent;
+  b.onclick=function(){ if(!b.classList.contains("armed")){ b.classList.add("armed"); b.textContent="Tap again to clear all progress"; t=setTimeout(function(){ b.classList.remove("armed"); b.textContent=l; },4000); return; }
+    clearTimeout(t); b.classList.remove("armed"); b.textContent=l; CH=null; var nm=S.names, bz=S.beasts; S={beasts:bz,names:nm,set:"all",shuffle:false,order:null,pos:0,turn:0,stage:0,marks:{},scores:[0,0],again:[]}; buildOrder(); save(); render(); }; })();
+document.addEventListener("keydown",function(e){ if(e.target.tagName==="INPUT"||e.target.tagName==="SELECT") return;
+  if(e.key===" "||e.key==="Enter"){ var b=$("go1")||$("go2"); if(b){ e.preventDefault(); b.click(); } } });
+
+/* ---------- Start gate ---------- */
+function namesReady(){ return !!((S.names[0]||"").trim() && (S.names[1]||"").trim()); }
+if(S.started===undefined && namesReady() && Object.keys(S.marks||{}).length) S.started=true;
+$("startBtn").onclick=function(){ if(!namesReady()) return; S.started=true; save(); render(); $("table").scrollIntoView({behavior:"smooth",block:"start"}); };
+/* ---------- Stickers ---------- */
+var STK_N=120;
+function drawSticker(){ if(!S.deck||!S.deck.length){ var a=[]; for(var k=1;k<=STK_N;k++) a.push(k); S.deck=shuffle(a); } return S.deck.pop(); }
+function stkSrc(n){ return "stickers/v"+("0"+n).slice(-2)+".webp"; }
+function placeSpot(list){ var best=null, bd=-1;
+  for(var t=0;t<14;t++){ var c={x:12+Math.random()*76, y:16+Math.random()*76}, d=1e9;
+    list.forEach(function(o){ var dx=o.x-c.x, dy=o.y-c.y; d=Math.min(d,dx*dx+dy*dy); });
+    if(d>bd){ bd=d; best=c; } }
+  return best; }
+var flyNext=null;
+function addSticker(p,z,w){ if(!S.stk) S.stk=[[],[]];
+  var same=S.stk[p].filter(function(o){ return o.z===z; }), spot=placeSpot(same);
+  S.stk[p].push({n:drawSticker(), z:z, w:w, x:Math.round(spot.x*10)/10, y:Math.round(spot.y*10)/10, r:Math.round(Math.random()*50-25)});
+  flyNext={p:p,k:S.stk[p].length-1}; }
+function renderStk(){ var L=S.stk||[[],[]];
+  ["A","B"].forEach(function(T,p){ var list=L[p]||[], g=0, pr=0;
+    var ga=$("sz"+T+"g"), pa=$("sz"+T+"p"), sh=$("sh"+T);
+    ga.querySelectorAll(".stk").forEach(function(e){ e.remove(); }); pa.querySelectorAll(".stk").forEach(function(e){ e.remove(); });
+    var shG="", shP="";
+    list.forEach(function(o,k){ var land=(flyNext&&flyNext.p===p&&flyNext.k===k)?" landing":"";
+      var im=document.createElement("img"); im.className="stk"+land; im.id="st"+T+k; im.alt=""; im.src=stkSrc(o.n);
+      im.style.left=o.x+"%"; im.style.top=o.y+"%"; im.style.setProperty("--r",o.r+"deg");
+      (o.z==="got"?ga:pa).appendChild(im);
+      var s='<img class="'+land.trim()+'" id="sh'+T+k+'" alt="" src="'+stkSrc(o.n)+'">';
+      if(o.z==="got"){ g++; shG+=s; } else { pr++; shP+=s; } });
+    sh.innerHTML = shG + (shP?'<span class="sep">↻</span>'+shP:'');
+    $("sz"+T+"h").innerHTML=esc(name(p))+'<span class="cnt">'+g+' ✓ · '+pr+' ↻</span>'; });
+}
+function shown(el){ return !!el && el.getClientRects().length>0; }
+function flyLast(){ if(!flyNext) return; var f=flyNext; flyNext=null; var T=f.p?"B":"A";
+  var tgt=shown($("st"+T+f.k))?$("st"+T+f.k):$("sh"+T+f.k);
+  var done=function(){ [$("st"+T+f.k),$("sh"+T+f.k)].forEach(function(e){ if(e) e.classList.remove("landing"); }); };
+  if(!shown(tgt) || matchMedia("(prefers-reduced-motion:reduce)").matches || !document.body.animate){ done(); return; }
+  var c=$("card"), cr=f.from?f.from:shown(c)?c.getBoundingClientRect():{left:innerWidth/2-52,top:innerHeight/2-52,width:104,height:104};
+  var tr=tgt.getBoundingClientRect(), sx=cr.left+cr.width/2-52, sy=cr.top+cr.height/2-52, ex=tr.left+tr.width/2-52, ey=tr.top+tr.height/2-52;
+  var sc=Math.max(tr.width,tr.height)/104, rot=(f.p?1:-1)*720+(S.stk[f.p][f.k].r||0);
+  var fl=document.createElement("img"); fl.className="flystk"; fl.alt=""; fl.src=tgt.src; document.body.appendChild(fl);
+  var mx=(sx+ex)/2, my=Math.min(sy,ey)-80;
+  var a=fl.animate([{transform:"translate("+sx+"px,"+sy+"px) rotate(0deg) scale(1.3)"},{transform:"translate("+mx+"px,"+my+"px) rotate("+(rot/2)+"deg) scale(1.1)",offset:.45},{transform:"translate("+ex+"px,"+ey+"px) rotate("+rot+"deg) scale("+sc+")"}],{duration:950,easing:"cubic-bezier(.3,.7,.4,1)"});
+  a.onfinish=function(){ fl.remove(); done(); }; }
+
+/* ---------- v3: stickers follow their word ---------- */
+function findPrac(i){ var L=S.stk||[[],[]]; for(var p=0;p<2;p++){ var a=L[p]||[]; for(var k=0;k<a.length;k++) if(a[k].z==="prac"&&a[k].w===i) return {p:p,k:k}; } return null; }
+function stkEl(p,k){ var T=p?"B":"A", a=$("st"+T+k), b=$("sh"+T+k); return shown(a)?a:(shown(b)?b:null); }
+function stickerFor(i,ok){ var h=findPrac(i);
+  if(ok && h){ var el=stkEl(h.p,h.k), from=el?el.getBoundingClientRect():null, o=S.stk[h.p][h.k];
+    var sp=placeSpot(S.stk[h.p].filter(function(x){ return x.z==="got"; })); o.z="got"; o.x=Math.round(sp.x*10)/10; o.y=Math.round(sp.y*10)/10;
+    flyNext={p:h.p,k:h.k,from:from}; return; }
+  if(!ok && h) return;
+  addSticker(S.turn, ok?"got":"prac", i); }
+/* Mastered: all stickers fly into the badge and disappear */
+function flyAway(target){ var L=S.stk||[[],[]]; if(!(L[0]||[]).length && !(L[1]||[]).length) return;
+  var tr=target.getBoundingClientRect(), cx=tr.left+tr.width/2-52, cy=tr.top+tr.height/2-52, n=0,
+      anim=!matchMedia("(prefers-reduced-motion:reduce)").matches && !!document.body.animate;
+  [0,1].forEach(function(p){ (L[p]||[]).forEach(function(o,k){ var el=stkEl(p,k); if(!el||!anim) return; var r=el.getBoundingClientRect();
+    var fl=document.createElement("img"); fl.className="flystk"; fl.alt=""; fl.src=el.src; document.body.appendChild(fl); el.style.visibility="hidden";
+    var sx=r.left+r.width/2-52, sy=r.top+r.height/2-52, sc=Math.max(r.width,r.height)/104, sp=p?-540:540;
+    var a=fl.animate([{transform:"translate("+sx+"px,"+sy+"px) rotate(0deg) scale("+sc+")",opacity:1},
+                      {transform:"translate("+cx+"px,"+cy+"px) rotate("+sp+"deg) scale(.9)",opacity:1,offset:.85},
+                      {transform:"translate("+cx+"px,"+cy+"px) rotate("+(sp*1.15)+"deg) scale(0)",opacity:0}],
+                     {duration:1100,delay:(n++)*45,easing:"cubic-bezier(.5,0,.3,1)",fill:"both"});
+    a.onfinish=function(){ fl.remove(); }; }); });
+  S.stk=[[],[]]; save();
+  setTimeout(function(){ renderStk(); target.classList.add("glow"); setTimeout(function(){ target.classList.remove("glow"); },900); }, anim?1150+n*45:0); }
+/* ---------- Team challenge · fill in the blanks ---------- */
+var BEAST_N=120, CH=null;
+var FILL=[["我＿想越着急。", "越", "The more I think the more anxious I get.", "越…越… the more… the more"], ["＿我来说，住校外更方便。", "对", "For me, living off campus is handier.", "对…来说 = for someone"], ["这家饭馆的菜既便宜＿好吃。", "又", "The food here is both cheap and tasty.", "既…又… both…and…"], ["＿要努力，就能学好中文。", "只", "As long as you work hard you can master Chinese.", "只要…就… as long as"], ["＿是压力大，我就去跑步。", "要", "If the pressure is heavy, I go running.", "要是…就… if"], ["他连筷子＿不会用。", "也", "He can't even use chopsticks.", "连…也/都…"], ["他＿钱都花完了。", "把", "He spent all his money.", "把 + object + verb"], ["我的电脑＿弟弟弄坏了。", "被", "My computer was broken by my brother.", "被 = passive"], ["这门课最＿我受不了。", "让", "This course is the one I can't stand.", "让 = make someone…"], ["电脑从早到晚都开＿。", "着", "The computer stays on all day.", "verb + 着 = staying that way"], ["他很认真＿学习。", "地", "He studies very seriously.", "adjective + 地 + verb"], ["他中文说＿很流利。", "得", "He speaks Chinese fluently.", "verb + 得 + how well"], ["我＿为他不会来。", "以", "I thought he wasn't coming.", "以为 = mistakenly think"], ["＿实我不喜欢名牌。", "其", "Actually I don't like brand names.", "其实 = actually"], ["今天＿怕来不及了。", "恐", "I'm afraid today is too late.", "恐怕 = I'm afraid that"], ["压力大的＿，就休息一下。", "话", "If the pressure is heavy, take a break.", "…的话 = if"], ["＿了省钱，我自己做饭。", "为", "To save money I cook for myself.", "为了 = in order to"], ["我一边上学，一＿打工。", "边", "I work while I study.", "一边…一边…"], ["上海比北京＿热。", "更", "Shanghai is even hotter than Beijing.", "比…更… even more"], ["电脑＿早到晚都开着。", "从", "The computer is on from morning to night.", "从…到… from…to…"], ["你多＿买一次衣服？", "久", "How often do you buy clothes?", "多久…一次 how often"], ["他＿么都想买。", "什", "He wants to buy everything.", "什么都 = everything"], ["中国的人口比美国多＿多。", "得", "China's population is far larger than America's.", "多得多 = far more"], ["长江从西＿东流。", "往", "The Yangtze flows from west to east.", "往 = towards"]];
+function beastSrc(n){ return stkSrc(n); }
+function chalStart(){
+  var pick=shuffle(FILL.map(function(_,i){ return i; })).slice(0,10).map(function(i){ return FILL[i]; });
+  CH={items:pick, bank:shuffle(pick.map(function(p,k){ return {w:p[1], k:k}; })), placed:{}, checked:false, won:false};
+  sel=null; renderChal();
+}
+function beastShelf(){ var b=S.beasts||[]; return b.length?'<p class="sub">\u4f60\u4eec\u7684\u5927\u7ef5\u7f8a Your big sheep:</p><div class="beasts">'+b.map(function(n){ return '<img src="'+beastSrc(n)+'" alt="Big sheep sticker">'; }).join("")+'</div>':''; }
+function chalRight(){ var n=0; for(var k=0;k<CH.items.length;k++) if(CH.placed[k]&&CH.placed[k].w===CH.items[k][1]) n++; return n; }
+function renderChal(){ var box=$("chal"); if(!box) return;
+  if(!CH){ box.innerHTML='<h3>Team challenge \u586b\u7a7a\u6311\u6218</h3><p>Work together: <b>drag the 10 words</b> into the right blanks. All 10 right and you win <b>two huge sheep</b> \ud83d\udc11!</p><button type="button" class="big" id="chalGo">Start the challenge</button>'+beastShelf();
+    $("chalGo").onclick=chalStart; return; }
+  var placedKeys=Object.keys(CH.placed), done=placedKeys.length, right=chalRight();
+  var head = CH.checked
+    ? (right===10 ? '<h3>10 / 10! \u592a\u68d2\u4e86\uff01</h3><p>You won two huge sheep \ud83d\udc11\ud83d\udc11</p>'
+                  : '<h3>'+right+' / 10</h3><p>Green ones are right. Tap a red word to take it out, then try again \u2014 you need <b>all 10</b>.</p>')
+    : '<p class="chal-n">\u586b\u7a7a Fill in the blanks \u00b7 '+done+' / 10 placed</p>';
+  box.innerHTML = head +
+    '<div class="fills">'+CH.items.map(function(it,k){
+        var p=CH.placed[k], ok=p&&p.w===it[1], cls=CH.checked?(ok?' ok':(p?' bad':'')):'';
+        return '<div class="fill'+cls+'"><span class="fn">'+(k+1)+'</span>'+
+          '<span class="fs" lang="zh">'+it[0].replace("\uff3f",'<button type="button" class="slot'+(p?" has":"")+'" data-slot="'+k+'">'+(p?esc(p.w):'\uff3f')+'</button>')+'</span>'+
+          '<span class="fh">'+esc(it[2])+(CH.checked?' <b class="gp">· '+esc(it[3])+'</b>':'')+'</span></div>'; }).join("") + '</div>' +
+    '<div class="bank" id="bank">'+CH.bank.filter(function(b){ return !placedKeys.some(function(k){ return CH.placed[k].k===b.k; }); })
+        .map(function(b){ return '<button type="button" class="word" data-w="'+b.k+'" lang="zh">'+esc(b.w)+'</button>'; }).join("")+'</div>' +
+    '<div class="actions">'+(CH.checked&&right===10
+        ? '<button type="button" class="big" id="chalGo">Play another challenge</button>'
+        : '<button type="button" class="big'+(done===10?'':' off')+'" id="chalCheck"'+(done===10?'':' disabled')+'>\u68c0\u67e5 Check my answers</button>'+
+          '<button type="button" class="big again" id="chalReset">\u91cd\u6765 Clear</button>')+'</div>'+
+    beastShelf();
+  if($("chalGo")) $("chalGo").onclick=chalStart;
+  if($("chalReset")) $("chalReset").onclick=function(){ CH.placed={}; CH.checked=false; sel=null; renderChal(); };
+  if($("chalCheck")) $("chalCheck").onclick=function(){ CH.checked=true; var r=chalRight(); renderChal();
+    if(r===10 && !CH.won){ CH.won=true; awardBeasts(); } };
+  wireFill();
+}
+var sel=null;
+function wireFill(){
+  var bank=$("bank"); if(!bank) return;
+  bank.querySelectorAll(".word").forEach(function(w){
+    w.onclick=function(){ if(sel===w){ sel=null; w.classList.remove("pick"); return; }
+      if(sel) sel.classList.remove("pick"); sel=w; w.classList.add("pick"); };
+    w.addEventListener("pointerdown",function(e){ startDrag(e,w); });
+  });
+  document.querySelectorAll(".slot").forEach(function(sl){
+    sl.onclick=function(){ var k=+sl.dataset.slot;
+      if(CH.placed[k]){ delete CH.placed[k]; CH.checked=false; renderChal(); return; }
+      if(!sel) return;
+      var bk=+sel.dataset.w, b=CH.bank.filter(function(x){ return x.k===bk; })[0];
+      CH.placed[k]=b; sel=null; CH.checked=false; renderChal(); };
+  });
+}
+function startDrag(e,w){
+  if(e.pointerType==="mouse" && e.button!==0) return;
+  var ghost=document.createElement("div"); ghost.className="word ghost"; ghost.textContent=w.textContent;
+  document.body.appendChild(ghost); w.classList.add("lifted");
+  var move=function(ev){ ghost.style.left=ev.clientX+"px"; ghost.style.top=ev.clientY+"px";
+    var el=document.elementFromPoint(ev.clientX,ev.clientY), sl=el&&el.closest?el.closest(".slot"):null;
+    document.querySelectorAll(".slot.over").forEach(function(x){ x.classList.remove("over"); });
+    if(sl) sl.classList.add("over"); };
+  var up=function(ev){ document.removeEventListener("pointermove",move); document.removeEventListener("pointerup",up);
+    ghost.remove(); w.classList.remove("lifted");
+    var el=document.elementFromPoint(ev.clientX,ev.clientY), sl=el&&el.closest?el.closest(".slot"):null;
+    document.querySelectorAll(".slot.over").forEach(function(x){ x.classList.remove("over"); });
+    if(sl){ var k=+sl.dataset.slot, bk=+w.dataset.w, b=CH.bank.filter(function(x){ return x.k===bk; })[0];
+      CH.placed[k]=b; sel=null; CH.checked=false; renderChal(); } };
+  move(e);
+  document.addEventListener("pointermove",move); document.addEventListener("pointerup",up);
+  e.preventDefault();
+}
+function awardBeasts(){ var seen=[]; try{ seen=JSON.parse(localStorage.getItem("zhuSheepSeen")||"[]"); }catch(e){}
+  var pick=[], k;
+  for(var t=0;t<2;t++){ var pool=[]; for(k=1;k<=BEAST_N;k++) if(seen.indexOf(k)<0 && pick.indexOf(k)<0) pool.push(k);
+    if(!pool.length){ seen=[]; for(k=1;k<=BEAST_N;k++) if(pick.indexOf(k)<0) pool.push(k); }
+    var n=pool[Math.floor(Math.random()*pool.length)]; pick.push(n); seen.push(n); }
+  try{ localStorage.setItem("zhuSheepSeen",JSON.stringify(seen)); }catch(e){}
+  S.beasts=(S.beasts||[]).concat(pick); save(); renderChal();
+  var o=document.createElement("div"); o.className="beast-pop"; o.setAttribute("role","dialog"); o.setAttribute("aria-modal","true"); o.setAttribute("aria-label","You won two mythical creature stickers");
+  o.innerHTML='<img class="bimg bl" src="'+beastSrc(pick[0])+'" alt="Big sheep sticker"><img class="bimg br" src="'+beastSrc(pick[1])+'" alt="Big sheep sticker">'+
+    '<div class="beast-msg"><h2>两只大绵羊！</h2><p>10 out of 10! Your team won <b>two big sheep</b>.</p><button type="button" class="big">Yay! 好的</button></div>';
+  var close=function(){ o.remove(); document.removeEventListener("keydown",esc2); }, esc2=function(e){ if(e.key==="Escape") close(); };
+  o.querySelector("button").onclick=close; document.addEventListener("keydown",esc2); document.body.appendChild(o);
+  setTimeout(function(){ var b=o.querySelector("button"); if(b) b.focus(); },60); }
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+if($("copyLink")) $("copyLink").onclick=copyStudentLink;
+if(LOCK){
+  var ctl=document.querySelector(".controls");
+  if(ctl) ctl.innerHTML='<span class="lockset">今天练习 Today: <b>'+esc(setName(LOCK))+'</b></span>'+
+    '<button type="button" class="chipbtn" id="shuffleBtn2" aria-pressed="'+(S.shuffle?"true":"false")+'">Shuffle</button>';
+  var sb=$("shuffleBtn2"); if(sb) sb.onclick=function(){ S.shuffle=!S.shuffle; sb.setAttribute("aria-pressed",S.shuffle);
+    buildOrder(); save(); render(); };
+}
+render();
+</script>
+</body></html>
