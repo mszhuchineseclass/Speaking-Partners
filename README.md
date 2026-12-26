@@ -25,10 +25,6 @@ sentence — then they swap. Built in the same shape as **Vocab Partners**.
    back out and names the grammar point. All ten right → **two huge random sheep** 两只大绵羊！
    No sheep repeats until all 120 have been won.
 
-**老师 Teacher:** choose a topic in the **Questions** menu, then press **🔗 复制学生链接 Copy student link**.
-The copied link (e.g. `…/Speaking-Partners-L8-14.html#g2`) opens straight into that topic with the menu
-removed, so students can only work on what you sent. `#all` shares the whole set.
-
 Topics are chosen from the **Questions** menu on each page.
 L1–7: 名字·身份 · 家人·照片 · 年龄·日期·时间 · 吃饭·请客 · 问候·爱好 · 学习·汉字 · 昨天·为什么.
 L8–14: 早上·上课 · 买东西 · 天气·计划 · 约朋友·礼物 · 问路·地方 · 学中文.
